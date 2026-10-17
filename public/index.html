@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lösemili Çocuklar Haftası</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#fffaf3;--bg2:#f1f7ff;--card:#ffffff;--ink:#4a4660;--soft:#7d7894;
+  --blue:#bfe0ff;--peach:#ffd3b8;--lav:#d9ccff;--mint:#c4efdc;--yellow:#fff1b0;
+  --c1:#2a9470;--c2:#d0602f;--c3:#7050d0;--shadow:0 10px 30px rgba(150,140,200,.18);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#2b2a3a;--bg2:#322f45;--card:#3a3850;--ink:#f3eefc;--soft:#c9c3e0;--shadow:0 10px 30px rgba(0,0,0,.25);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#2b2a3a;--bg2:#322f45;--card:#3a3850;--ink:#f3eefc;--soft:#c9c3e0;--shadow:0 10px 30px rgba(0,0,0,.25);color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c1:#8fe0bd;--c2:#ffb08a;--c3:#c3b0ff}}
+:root[data-theme="dark"]{--c1:#8fe0bd;--c2:#ffb08a;--c3:#c3b0ff}
+.hero{--c1:#1f7f5e;--c2:#c0521f;--c3:#6040c0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px);overflow-x:hidden}
+body{margin:0;background:linear-gradient(180deg,var(--bg),var(--bg2));color:var(--ink);font-family:"Nunito",system-ui,sans-serif;font-size:1.05rem;line-height:1.7;overflow-x:hidden}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:500;margin:0;line-height:1.2;letter-spacing:-.01em}
+section{padding:72px 20px;max-width:1000px;margin:0 auto;position:relative}
+h2{font-size:clamp(1.7rem,6vw,2.5rem);text-align:center;margin-bottom:20px}
+.lead{text-align:center;max-width:620px;margin:0 auto;color:var(--soft);font-size:clamp(1.05rem,3.5vw,1.2rem)}
+/* hero */
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;max-width:none;
+  background:linear-gradient(120deg,var(--blue),var(--lav),var(--peach),var(--mint));background-size:300% 300%;animation:grad 18s ease infinite}
+
+@keyframes grad{50%{background-position:100% 50%}}
+.hero h1{font-size:clamp(2.3rem,10vw,4.8rem);position:relative;z-index:2;max-width:900px;color:#352f4d}
+.hero p{font-size:clamp(1.1rem,4.2vw,1.6rem);position:relative;z-index:2;margin:18px 0 0;min-height:2.4em;color:#3a3552;font-weight:600}
+.shape{position:absolute;border-radius:50%;filter:blur(40px);opacity:.55;pointer-events:none;animation:float 14s ease-in-out infinite;will-change:transform}
+@keyframes float{50%{transform:translateY(-22px) rotate(8deg)}}
+.hint{position:absolute;bottom:22px;z-index:2;color:#3a3552;font-size:.95rem;animation:float 3s ease-in-out infinite}
+/* tw */
+.tw span{opacity:0;transition:opacity .15s}.tw span.on{opacity:1}
+.tw .m{color:var(--c1)}.tw .p{color:var(--c2)}.tw .l{color:var(--c3)}
+.tw span.bn{position:relative;animation:bn .7s ease-in-out 1}
+@keyframes bn{0%{top:0}30%{top:-.22em}55%{top:0}75%{top:-.07em}100%{top:0}}
+/* vote */
+.vote{background:var(--card);border-radius:24px;box-shadow:var(--shadow);padding:32px 20px;max-width:640px;margin:0 auto;text-align:center}
+form{display:flex;flex-direction:column;gap:14px;margin-top:22px}
+input{font:inherit;font-size:1.1rem;min-height:56px;padding:0 22px;border-radius:14px;border:2px solid var(--lav);background:var(--bg);color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s;width:100%}
+input:focus{border-color:var(--c1);box-shadow:0 0 0 5px rgba(108,195,160,.25)}
+button.vb{font-family:"Nunito",sans-serif;font-weight:700;font-size:1.05rem;min-height:56px;border:0;border-radius:14px;background:#f1c4aa;color:#4a3328;cursor:pointer;box-shadow:0 4px 12px rgba(200,140,110,.25);transition:transform .2s;-webkit-tap-highlight-color:transparent}
+@media (hover:hover){button.vb:hover{transform:scale(1.02)}}
+button.vb:active{transform:scale(.96)}
+.count{margin-top:18px;color:var(--soft);font-weight:700}
+.msg{min-height:1.6em;margin-top:14px;color:var(--soft);font-weight:700;font-size:.98rem}
+.msg.err{color:#c4584f}
+.cd{font-family:"Fraunces",Georgia,serif;font-variant-numeric:tabular-nums;font-size:1.6rem;color:var(--ink);min-height:1.5em;margin-top:2px}
+button.vb:disabled,input:disabled{opacity:.55;cursor:default;transform:none;box-shadow:none}
+.flow{margin-top:22px;overflow:hidden;border-radius:20px;background:var(--bg2);padding:14px 0;min-height:64px;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;width:max-content;gap:12px;animation:ltr linear infinite;will-change:transform}
+@keyframes ltr{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.chip{white-space:nowrap;padding:10px 18px;border-radius:12px;font-weight:700;color:#4a4660;box-shadow:0 4px 10px rgba(150,140,200,.2)}
+.chip.new{animation:pop .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+.empty{color:var(--soft);padding:6px 16px}
+/* cards */
+.cards{display:grid;gap:18px;margin-top:34px;grid-template-columns:1fr}
+.card{background:var(--card);border-radius:20px;padding:28px 22px;text-align:center;box-shadow:var(--shadow);opacity:0;transform:translateY(20px) scale(.94);transition:opacity .7s,transform .7s}
+.card.in{opacity:1;transform:none}
+.card .ic{font-family:"Fraunces",serif;font-size:1.3rem;color:#4a4660;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;margin:0 auto 16px}
+.card h3{font-size:1.4rem;margin-bottom:8px}.card p{margin:0;color:var(--soft)}
+.ending{text-align:center}
+.heart{font-size:3.4rem;display:inline-block;animation:beat 1.4s ease-in-out infinite}
+@keyframes beat{15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.18)}}
+/* credits */
+.credits{background:var(--card);border-radius:24px;box-shadow:var(--shadow);max-width:560px;margin:0 auto 40px;padding:26px 18px;text-align:center}
+.vflow{height:210px;overflow:hidden;margin-top:12px;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(180deg,transparent,#000 15%,#000 85%,transparent)}
+.vtrack{display:flex;flex-direction:column;gap:12px;align-items:center;animation:ttb 14s linear infinite;will-change:transform}
+.vflow:hover .vtrack,.vflow:focus-within .vtrack{animation-play-state:paused}
+@keyframes ttb{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+.vtrack a{color:#4a4660;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:18px;max-width:100%;overflow-wrap:anywhere;display:block}
+.vtrack a small{display:block;font-weight:600;opacity:.75;font-size:.8rem}
+footer{text-align:center;padding:10px 20px 40px;color:var(--soft);font-size:.95rem}
+@media (min-width:768px){section{padding:96px 32px}.vote{padding:44px 40px}form{flex-direction:row}button.vb{padding:0 36px}.cards{grid-template-columns:repeat(3,1fr)}}
+@media (prefers-reduced-motion:reduce){.track,.vtrack,.shape,.hero,.heart,.hint{animation:none!important}.card{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <span class="shape" style="top:6%;left:-8%;width:280px;height:280px;background:#ffd3b8"></span>
+  <span class="shape" style="top:14%;right:-6%;width:240px;height:240px;background:#d9ccff;animation-delay:-3s"></span>
+  <span class="shape" style="bottom:12%;left:6%;width:220px;height:220px;background:#c4efdc;animation-delay:-5s"></span>
+  <span class="shape" style="bottom:4%;right:4%;width:300px;height:300px;background:#bfe0ff;animation-delay:-2s"></span>
+  <h1 class="tw" data-bounce data-speed="55">Lösemili Çocuklar Haftası</h1>
+  <p id="slogan" class="tw" data-speed="45" data-delay="1500">Bir destek, bir umut. Onların yanında ol.</p>
+  <div class="hint">aşağı kaydır ↓</div>
+</header>
+
+<section id="oy">
+  <h2>Sen de Destek Ol</h2>
+  <div class="vote">
+    <p class="lead" style="margin:0">Adını yaz, destek ol. Adın küçük bir umut gibi akıp gitsin.</p>
+    <form id="f" autocomplete="off">
+      <input id="n" type="text" maxlength="24" placeholder="Adın" aria-label="Adın" required>
+      <button class="vb" type="submit">Destek Ol</button>
+    </form>
+    <div class="msg" id="msg" role="status" aria-live="polite"></div>
+    <div class="cd" id="cd" aria-hidden="true"></div>
+    <div class="count" id="cnt" aria-live="polite"></div>
+    <div class="flow" id="flow" aria-label="Destek olanlar"></div>
+  </div>
+</section>
+
+<section id="neden">
+  <h2>Neden Önemli?</h2>
+  <p class="lead tw" data-speed="22">Her çocuk gülmeyi, koşmayı ve hayal kurmayı hak eder. Lösemiyle savaşan küçük kahramanlarımız, hastane odalarında bile umudu bırakmıyor. Bizim bir adımımız, bir paylaşımımız, bir desteğimiz onlara “yalnız değilsin” demenin en sıcak yolu.</p>
+</section>
+
+<section id="destek">
+  <h2>Nasıl Destek Olabilirsin?</h2>
+  <div class="cards">
+    <div class="card"><div class="ic" style="background:var(--yellow)">01</div><h3>Destek Ol</h3><p>Adını yaz, destek ol. Küçük bir jest, büyük bir kalp demek.</p></div>
+    <div class="card"><div class="ic" style="background:var(--mint)">02</div><h3>Paylaş</h3><p>Bu sayfayı arkadaşlarına, ailene ve komşularına gönder.</p></div>
+    <div class="card"><div class="ic" style="background:var(--lav)">03</div><h3>Farkındalık Yarat</h3><p>Anlat, konuş, dinle. Bilmek, yardım etmenin ilk adımı.</p></div>
+  </div>
+</section>
+
+<section class="ending">
+  <p class="lead tw" data-speed="30">Umut, paylaştıkça büyür. Hepimizin bir parçası var bu masalda.</p>
+  <div style="margin-top:18px"><svg class="heart" width="36" height="36" viewBox="0 0 24 24" fill="#e3a1a9" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3 5 6.5 5c2 0 3.5 1.2 5.5 3 2-1.8 3.5-3 5.5-3C21 5 22.8 8.6 21.5 11.8 19.5 16.4 12 21 12 21z"/></svg></div>
+</section>
+
+<section id="tesekkurler">
+  <div class="credits">
+    <h2 style="margin-bottom:6px">Teşekkürler</h2>
+    <div style="color:var(--soft);font-weight:700">Yararlandığımız kaynaklar:</div>
+    <div class="vflow"><div class="vtrack" id="vt"></div></div>
+  </div>
+</section>
+<footer>Bu site sevgiyle yapıldı.</footer>
+
+<script src="filter.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.9.3/confetti.browser.min.js"></script>
+<script>
+(function(){
+var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* typewriter */
+function prep(el){
+  var t=el.textContent;el.setAttribute('aria-label',t);el.textContent='';
+  var cls=['','','','','','','','m','p','l'];
+  for(var i=0;i<t.length;i++){var s=document.createElement('span');s.setAttribute('aria-hidden','true');
+    s.textContent=t[i];var c=t[i]===' '?'':cls[Math.floor(Math.random()*cls.length)];if(c)s.className=c;el.appendChild(s)}
+}
+function bounce(el){var L=[].filter.call(el.children,function(s){return s.textContent.trim()});
+  (function tick(){var n=1+Math.floor(Math.random()*3),pick=L.slice().sort(function(){return Math.random()-.5}).slice(0,n);
+    pick.forEach(function(s){s.classList.remove('bn');void s.offsetWidth;s.classList.add('bn')});
+    setTimeout(tick,2000+Math.random()*1000)})()}
+function run(el){
+  var sp=el.children,i=0,ms=+el.dataset.speed||40;
+  if(reduce){for(var k=0;k<sp.length;k++)sp[k].classList.add('on');return}
+  setTimeout(function(){var iv=setInterval(function(){
+    if(i>=sp.length){clearInterval(iv);if(el.hasAttribute('data-bounce'))bounce(el);return}sp[i++].classList.add('on')},ms)},+el.dataset.delay||0);
+}
+var tws=[].slice.call(document.querySelectorAll('.tw'));tws.forEach(prep);
+var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;io.unobserve(e.target);
+  if(e.target.classList.contains('tw'))run(e.target);else e.target.classList.add('in')})},{threshold:.35});
+tws.forEach(function(t){io.observe(t)});
+[].forEach.call(document.querySelectorAll('.card'),function(c,i){c.style.transitionDelay=(i*120)+'ms';io.observe(c)});
+/* destek */
+var colors=['#bfe0ff','#ffd3b8','#d9ccff','#c4efdc','#fff1b0'],names=[],left=0,endAt=0;
+var flow=document.getElementById('flow'),cnt=document.getElementById('cnt'),btn=document.querySelector('button.vb'),inp=document.getElementById('n');
+function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
+function say(t,err){var m=document.getElementById('msg');m.textContent=t;m.className='msg'+(err?' err':'')}
+function fmt(ms){var m=Math.ceil(ms/60000),h=Math.floor(m/60),k=m%60;return h?(h+' saat'+(k?' '+k+' dakika':'')):(k+' dakika')}
+function clock(ms){var s=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),k=s%60;function q(n){return (n<10?'0':'')+n}return q(h)+':'+q(m)+':'+q(k)}
+var cdT=null;
+function tick(){var l=endAt-Date.now(),c=document.getElementById('cd');
+  if(l<=0){clearInterval(cdT);cdT=null;c.textContent='';unlock();say('Tekrar destek olabilirsin!');return}
+  c.textContent='Kalan süre '+clock(l)}
+function lock(t){btn.disabled=true;inp.disabled=true;say(t||'Zaten destek oldun, teşekkürler!');if(!cdT){tick();cdT=setInterval(tick,1000)}}
+function unlock(){btn.disabled=false;inp.disabled=false}
+function render(isNew){
+  cnt.textContent=names.length?(names.length+' kişi destek oldu'):'İlk destek olan sen ol!';
+  if(!names.length){flow.innerHTML='<div class="empty">Henüz kimse yok, ilk umut sende başlasın</div>';return}
+  var list=names.slice(),set=[];
+  while(set.length<8)set=set.concat(list);
+  var html='';
+  for(var r=0;r<2;r++)set.forEach(function(n,i){
+    var idx=i%list.length;
+    html+='<span class="chip'+(isNew&&r===0&&idx===list.length-1&&i<list.length?' new':'')+'" style="background:'+colors[idx%5]+'">'+esc(n)+' destek oldu</span>'});
+  flow.innerHTML='<div class="track" style="animation-duration:'+Math.max(20,set.length*3.5)+'s">'+html+'</div>';
+}
+function apply(d,isNew){names=d.names||names;left=d.leftMs||0;endAt=Date.now()+left;render(isNew);if(left>0)lock();else unlock()}
+function api(opt){return fetch('/api/destek',opt).then(function(r){return r.json().then(function(d){d.status=r.status;return d})})}
+api().then(function(d){apply(d,false)}).catch(function(){say('Bağlantı kurulamadı, biraz sonra tekrar dene.',1)});
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();var v=inp.value.trim().replace(/\s+/g,' ');
+  if(!v)return;
+  if(window.NameFilter){
+    if(NameFilter.bad(v)){say('Utanman yok mu? Lütfen kibar bir isim yaz.',1);return}
+    if(NameFilter.gib(v)){say('Bu bir isim gibi görünmüyor. Lütfen gerçek adını yaz.',1);return}
+  }
+  btn.disabled=true;
+  api({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:v})}).then(function(d){
+    if(d.status===200){inp.value='';inp.blur();apply(d,true);lock('Teşekkürler '+v+'! Desteğin kaydedildi.');
+      if(!reduce&&window.confetti){var o={particleCount:30,spread:70,origin:{y:.7},scalar:.9,colors:['#bfe0ff','#ffd3b8','#d9ccff','#c4efdc','#fff1b0','#ffb3c7']};
+        try{confetti(o);confetti({particleCount:8,shapes:['circle'],spread:100,origin:{y:.7},colors:o.colors})}catch(x){}}
+    }else if(d.status===429){apply(d,false)}
+    else{btn.disabled=false;say(d.error||'Bir şeyler ters gitti.',1)}
+  }).catch(function(){btn.disabled=false;say('Bağlantı kurulamadı, biraz sonra tekrar dene.',1)});
+});
+/* credits */
+var src=[
+ ['Fraunces (yazı tipi)','https://fonts.google.com/specimen/Fraunces'],
+ ['Nunito (yazı tipi)','https://fonts.google.com/specimen/Nunito'],
+ ['canvas-confetti (konfeti)','https://github.com/catdad/canvas-confetti']
+];
+var h='';for(var r=0;r<4;r++)src.forEach(function(s,i){
+  h+='<a href="'+s[1]+'" target="_blank" rel="noopener" style="background:'+colors[(i+1)%5]+'">'+s[0]+'<small>'+s[1].replace('https://','')+'</small></a>'});
+document.getElementById('vt').innerHTML=h;
+})();
+</script>
+</body>
+</html>
